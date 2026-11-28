@@ -34,3 +34,23 @@ A Morelli Eletrônicos é uma loja online fictícia de Franca (SP) que vende fon
 ![DER da Morelli Eletrônicos](der-morelli-eletronicos.png)
 
 Os identificadores estão sublinhados. A elipse dupla indica que o cliente pode ter vários telefones. A elipse tracejada indica que o total é calculado a partir dos itens. O Item do Pedido é a entidade associativa que liga Pedido e Produto.
+
+
+## 3. Modelagem Lógica
+
+PK é a chave primária. FK é a chave estrangeira. As setas mostram para onde cada FK aponta.
+
+| Tabela | Campos |
+|---|---|
+| cliente | id_cliente INT (PK), nome VARCHAR(100), email VARCHAR(120), rua VARCHAR(120), numero VARCHAR(10), cidade VARCHAR(80), estado CHAR(2), cep CHAR(8) |
+| telefone_cliente | id_telefone INT (PK), telefone VARCHAR(20), id_cliente INT (FK → cliente.id_cliente) |
+| pedido | id_pedido INT (PK), data_pedido DATE, id_cliente INT (FK → cliente.id_cliente) |
+| produto | id_produto INT (PK), nome VARCHAR(100), preco_atual DECIMAL(10,2), quantidade_estoque INT |
+| item_pedido | id_item INT (PK), quantidade INT, preco_unitario DECIMAL(10,2), id_pedido INT (FK → pedido.id_pedido), id_produto INT (FK → produto.id_produto) |
+| pagamento | id_pagamento INT (PK), data_confirmacao DATE, forma_pagamento VARCHAR(20), id_pedido INT (FK → pedido.id_pedido, UNIQUE) |
+
+O endereço foi dividido em colunas. Os telefones ficaram em uma tabela própria porque um cliente pode ter vários números.
+
+A tabela item_pedido liga pedidos e produtos e guarda o preço cobrado na compra. O total do pedido é calculado somando a quantidade vezes o preço unitário de cada item.
+
+Em pagamento, a regra UNIQUE impede que o mesmo pedido tenha dois pagamentos registrados. Um pedido que aguarda pagamento ainda não tem registro nessa tabela.
