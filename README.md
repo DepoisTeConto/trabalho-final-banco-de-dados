@@ -28,13 +28,11 @@ A Morelli Eletrônicos é uma loja online fictícia de Franca (SP) que vende fon
 - **1:N — Cliente e Pedido.** Um cliente pode ter zero ou vários pedidos. Cada pedido pertence a um único cliente.
 - **N:N — Pedido e Produto.** Um pedido tem um ou mais produtos. Um produto pode aparecer em zero ou vários pedidos. O Item do Pedido liga um pedido a um produto e guarda a quantidade e o preço cobrado.
 
-
 ## 2. Modelagem Conceitual
 
 ![DER da Morelli Eletrônicos](der-morelli-eletronicos.png)
 
 Os identificadores estão sublinhados. A elipse dupla indica que o cliente pode ter vários telefones. A elipse tracejada indica que o total é calculado a partir dos itens. O Item do Pedido é a entidade associativa que liga Pedido e Produto.
-
 
 ## 3. Modelagem Lógica
 
@@ -59,13 +57,13 @@ Em pagamento, a regra UNIQUE impede que o mesmo pedido tenha dois pagamentos reg
 
 As seis tabelas foram criadas no Supabase com chaves primárias, chaves estrangeiras e restrições.
 
+Cada pedido deve ter pelo menos um item. Na carga, os pedidos e seus itens são gravados na mesma transação. O SQL de criação permite salvar pedidos sem itens.
+
 [Script de criação](01-criacao.sql)
 
 ![Execução do SQL no Supabase](supabase-criacao.png)
 
 ![Estrutura das tabelas no Supabase](supabase-estrutura.jpg)
-
-
 
 ## 5. Dados
 
@@ -74,10 +72,6 @@ Foram inseridos 500 clientes, 600 telefones, 500 produtos, 550 pedidos,
 aguardam pagamento.
 
 [Script de inserção e conferência dos dados](02-dados.sql)
-
-
-
-
 
 ## 6. CRUD
 
@@ -92,11 +86,6 @@ No Supabase, cadastrei a cliente Marina Teste, consultei o cadastro, alterei o n
 ![UPDATE — alteração do número do endereço](crud-update.png)
 
 ![DELETE — exclusão do cadastro de teste](crud-delete.png)
-
-
-
-
-
 
 ## 7. Relatórios
 
