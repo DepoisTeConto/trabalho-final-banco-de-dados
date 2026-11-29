@@ -74,3 +74,23 @@ Foram inseridos 500 clientes, 600 telefones, 500 produtos, 550 pedidos,
 aguardam pagamento.
 
 [Script de inserção e conferência dos dados](02-dados.sql)
+
+
+
+
+
+## 6. CRUD
+
+No Supabase, cadastrei a cliente Marina Teste, consultei o cadastro, alterei o número do endereço de 120 para 125 e excluí o registro de teste.
+
+[Script do CRUD](03-crud.sql)
+
+![INSERT — cadastro da cliente](crud-insert.png)
+
+![SELECT — consulta do cadastro](crud-select.png)
+
+![UPDATE — alteração do número do endereço](crud-update.png)
+
+![DELETE — exclusão do cadastro de teste](crud-delete.png)
+
+
