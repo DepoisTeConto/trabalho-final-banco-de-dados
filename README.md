@@ -94,3 +94,12 @@ No Supabase, cadastrei a cliente Marina Teste, consultei o cadastro, alterei o n
 ![DELETE — exclusão do cadastro de teste](crud-delete.png)
 
 
+
+
+
+
+## 7. Relatórios
+
+As 10 consultas mostram informações sobre pedidos, clientes, produtos, estoque e pagamentos.
+
+[Script com as 10 consultas](04-relatorios.sql)
