@@ -1,4 +1,4 @@
--- 1. Quais clientes fizeram pedidos em setembro de 2026?
+-- 1. Quais pedidos foram feitos em setembro de 2026 e por quais clientes?
 SELECT p.id_pedido, c.nome AS cliente, p.data_pedido
 FROM pedido p
 JOIN cliente c ON c.id_cliente = p.id_cliente
@@ -38,7 +38,7 @@ JOIN cliente c ON c.id_cliente = p.id_cliente
 WHERE pg.forma_pagamento = 'Pix'
 ORDER BY pg.data_confirmacao DESC, p.id_pedido;
 
--- 6. Quais foram os 10 produtos mais vendidos em pedidos pagos?
+-- 6. Quais foram os 10 produtos mais vendidos em pedidos com pagamento confirmado a partir de setembro de 2026?
 SELECT pr.id_produto, pr.nome, SUM(i.quantidade) AS unidades_vendidas
 FROM produto pr
 JOIN item_pedido i ON i.id_produto = pr.id_produto
