@@ -30,13 +30,15 @@ A Morelli Eletrônicos é uma loja online fictícia de Franca (SP) que vende fon
 
 ## 2. Modelagem Conceitual
 
-![DER da Morelli Eletrônicos](der-morelli-eletronicos.png)
+![DER da Morelli Eletrônicos em notação Chen](der-morelli-chen.png)
 
-Os identificadores estão sublinhados. A elipse dupla indica que o cliente pode ter vários telefones. A elipse tracejada indica que o total é calculado a partir dos itens. O Item do Pedido é a entidade associativa que liga Pedido e Produto.
+Os números 1 e N indicam a cardinalidade máxima. A linha dupla indica participação obrigatória. Os identificadores estão sublinhados. A elipse dupla indica que o cliente pode ter vários telefones. A elipse tracejada indica que o total é calculado. Item do Pedido é a entidade associativa que liga Pedido e Produto.
 
 ## 3. Modelagem Lógica
 
-PK é a chave primária. FK é a chave estrangeira. As setas mostram para onde cada FK aponta.
+![Modelo lógico relacional da Morelli Eletrônicos](modelo-logico-morelli.png)
+
+PK é a chave primária. FK é a chave estrangeira. No diagrama, as setas vão da FK até a PK referenciada.
 
 | Tabela | Campos |
 |---|---|
@@ -49,9 +51,9 @@ PK é a chave primária. FK é a chave estrangeira. As setas mostram para onde c
 
 O endereço foi dividido em colunas. Os telefones ficaram em uma tabela própria porque um cliente pode ter vários números.
 
-A tabela item_pedido liga pedidos e produtos e guarda o preço cobrado na compra. O total do pedido é calculado somando a quantidade vezes o preço unitário de cada item.
+A tabela `item_pedido` liga pedidos e produtos e guarda o preço cobrado na compra. O total do pedido é calculado somando a quantidade vezes o preço unitário de cada item.
 
-Em pagamento, a regra UNIQUE impede que o mesmo pedido tenha dois pagamentos registrados. Um pedido que aguarda pagamento ainda não tem registro nessa tabela.
+Em `pagamento`, a regra `UNIQUE` impede que o mesmo pedido tenha dois pagamentos registrados. Um pedido que aguarda pagamento ainda não tem registro nessa tabela.
 
 ## 4. Modelagem Física
 
@@ -67,9 +69,7 @@ Cada pedido deve ter pelo menos um item. Na carga, os pedidos e seus itens são 
 
 ## 5. Dados
 
-Foram inseridos 500 clientes, 600 telefones, 500 produtos, 550 pedidos,
-1.100 itens e 500 pagamentos. Cada pedido tem dois itens e 50 pedidos
-aguardam pagamento.
+Foram inseridos 500 clientes, 600 telefones, 500 produtos, 550 pedidos, 1.100 itens e 500 pagamentos. Cada pedido tem dois itens e 50 pedidos aguardam pagamento.
 
 [Script de inserção e conferência dos dados](02-dados.sql)
 
