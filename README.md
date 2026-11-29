@@ -64,3 +64,13 @@ As seis tabelas foram criadas no Supabase com chaves primárias, chaves estrange
 ![Execução do SQL no Supabase](supabase-criacao.png)
 
 ![Estrutura das tabelas no Supabase](supabase-estrutura.jpg)
+
+
+
+## 5. Dados
+
+Foram inseridos 500 clientes, 600 telefones, 500 produtos, 550 pedidos,
+1.100 itens e 500 pagamentos. Cada pedido tem dois itens e 50 pedidos
+aguardam pagamento.
+
+[Script de inserção e conferência dos dados](02-dados.sql)
