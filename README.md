@@ -54,3 +54,13 @@ O endereço foi dividido em colunas. Os telefones ficaram em uma tabela própria
 A tabela item_pedido liga pedidos e produtos e guarda o preço cobrado na compra. O total do pedido é calculado somando a quantidade vezes o preço unitário de cada item.
 
 Em pagamento, a regra UNIQUE impede que o mesmo pedido tenha dois pagamentos registrados. Um pedido que aguarda pagamento ainda não tem registro nessa tabela.
+
+## 4. Modelagem Física
+
+As seis tabelas foram criadas no Supabase com chaves primárias, chaves estrangeiras e restrições.
+
+[Script de criação](01-criacao.sql)
+
+![Execução do SQL no Supabase](supabase-criacao.png)
+
+![Estrutura das tabelas no Supabase](supabase-estrutura.jpg)
