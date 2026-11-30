@@ -15,12 +15,18 @@ INSERT INTO telefone_cliente (telefone, id_cliente)
 SELECT '(16) 90000-' || LPAD(n::text, 4, '0'), (n - 1) % 500 + 1
 FROM generate_series(1, 600) AS g(n);
 
-INSERT INTO produto (id_produto, nome, preco_atual, quantidade_estoque)
+INSERT INTO fornecedor (razao_social, email)
+SELECT 'Distribuidora Eletrônica ' || n, 'fornecedor' || n || '@example.com'
+FROM generate_series(1, 500) AS g(n)
+ORDER BY n;
+
+INSERT INTO produto (id_produto, nome, preco_atual, quantidade_estoque, id_fornecedor)
 SELECT n,
        (ARRAY['Fone', 'Teclado', 'Mouse', 'Webcam', 'Cabo USB'])[(n - 1) % 5 + 1]
            || ' - Modelo ' || n,
        29.90 + (n % 80) * 5,
-       n % 60
+       n % 60,
+       (n - 1) % 450 + 1
 FROM generate_series(1, 500) AS g(n);
 
 INSERT INTO pedido (id_pedido, data_pedido, id_cliente)
@@ -53,8 +59,10 @@ COMMIT;
 
 SELECT 'cliente' AS tabela, COUNT(*) AS total FROM cliente
 UNION ALL SELECT 'telefone_cliente', COUNT(*) FROM telefone_cliente
+UNION ALL SELECT 'fornecedor', COUNT(*) FROM fornecedor
 UNION ALL SELECT 'produto', COUNT(*) FROM produto
 UNION ALL SELECT 'pedido', COUNT(*) FROM pedido
 UNION ALL SELECT 'item_pedido', COUNT(*) FROM item_pedido
 UNION ALL SELECT 'pagamento', COUNT(*) FROM pagamento
 ORDER BY tabela;
+
