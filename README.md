@@ -99,3 +99,9 @@ No Supabase, cadastrei a cliente Marina Teste, consultei o cadastro, alterei o n
 As 10 consultas mostram informações sobre pedidos, clientes, produtos, estoque e pagamentos.
 
 [Script com as 10 consultas](04-relatorios.sql)
+
+![Consultas SQL 1 a 4](relatorios-01-a-04.png)
+
+![Consultas SQL 5 a 8](relatorios-05-a-08.png)
+
+![Consultas SQL 9 e 10](relatorios-09-a-10.png)
