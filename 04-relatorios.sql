@@ -81,3 +81,9 @@ WHERE pg.data_confirmacao >= '2026-09-01'
   AND pg.data_confirmacao < '2026-10-01'
 GROUP BY pg.forma_pagamento
 ORDER BY total_recebido DESC, pg.forma_pagamento;
+
+![Consultas SQL 1 a 4](relatorios-01-a-04.png)
+
+![Consultas SQL 5 a 8](relatorios-05-a-08.png)
+
+![Consultas SQL 9 e 10](relatorios-09-a-10.png)
